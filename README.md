@@ -140,13 +140,15 @@ O projeto utiliza a biblioteca dotenv-java para carregar essas configurações.
 
 O arquivo `.env.example` acompanha o projeto como modelo de configuração.
 
+
 ## 6. Instalação e execução
 
 ### 6.1. Clonar o repositório
 
 ```bash
-git clone URL_DO_REPOSITORIO
+git clone https://github.com/RickAlvess/GameScope.git
 ```
+
 
 Entre na pasta do projeto:
 
