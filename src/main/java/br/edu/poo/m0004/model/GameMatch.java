@@ -2,8 +2,12 @@
 package br.edu.poo.m0004.model;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 public class GameMatch {
+
+    private static final DateTimeFormatter DATE_FORMATTER =
+            DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
     private long id;
     private long playerId;
@@ -101,6 +105,8 @@ public class GameMatch {
                 " | Kills: " + kills +
                 " | Deaths: " + deaths +
                 " | Assists: " + assists +
-                " | Data: " + matchDate;
+                " | Data: " + (matchDate != null
+                ? matchDate.format(DATE_FORMATTER)
+                : "Não informada");
     }
 }
