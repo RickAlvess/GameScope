@@ -6,11 +6,15 @@ import br.edu.poo.m0004.service.GameMatchService;
 
 import java.sql.SQLException;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.List;
 import java.util.Scanner;
 
 public class GameMatchMenu {
+
+    private static final DateTimeFormatter DATE_FORMATTER =
+            DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
     private final Scanner scanner;
     private final GameMatchService gameMatchService = new GameMatchService();
@@ -61,7 +65,7 @@ public class GameMatchMenu {
         int kills = readNonNegativeInt("Kills: ");
         int deaths = readNonNegativeInt("Deaths: ");
         int assists = readNonNegativeInt("Assists: ");
-        LocalDate matchDate = readDate("Data da partida (AAAA-MM-DD): ");
+        LocalDate matchDate = readDate("Data da partida (DD/MM/AAAA): ");
 
         GameMatch match = new GameMatch(
                 playerId, result, kills, deaths, assists, matchDate
@@ -121,7 +125,7 @@ public class GameMatchMenu {
         int kills = readNonNegativeInt("Novas kills: ");
         int deaths = readNonNegativeInt("Novas deaths: ");
         int assists = readNonNegativeInt("Novas assists: ");
-        LocalDate matchDate = readDate("Nova data (AAAA-MM-DD): ");
+        LocalDate matchDate = readDate("Nova data (DD/MM/AAAA): ");
 
         match.setPlayerId(playerId);
         match.setResult(result);
@@ -189,7 +193,7 @@ public class GameMatchMenu {
             String value = scanner.nextLine().trim();
 
             try {
-                LocalDate date = LocalDate.parse(value);
+                LocalDate date = LocalDate.parse(value, DATE_FORMATTER);
 
                 if (date.isAfter(LocalDate.now())) {
                     System.out.println("A data não pode ser futura.");
@@ -199,7 +203,7 @@ public class GameMatchMenu {
                 return date;
 
             } catch (DateTimeParseException e) {
-                System.out.println("Data inválida. Use o formato AAAA-MM-DD.");
+                System.out.println("Data inválida. Use o formato DD/MM/AAAA.");
             }
         }
     }
